@@ -1,0 +1,9 @@
+CC=gcc
+CFLAGS=-std=c89 -Wall -Wno-long-long -Wno-format -g -O1
+SRC=src/util.c src/res.c src/gfx.c src/vm.c src/kernel.c src/sound.c src/fileio.c src/savegame.c src/lzrc.c src/avoidpath.c src/kernel11.c src/speech.c src/pak.c src/movie.c src/help.c src/arena.c
+kq6: $(SRC) host/main_host.c host/plat_host.c src/*.h
+	mkdir -p build
+	$(CC) $(CFLAGS) -o build/kq6 $(SRC) host/main_host.c host/plat_host.c
+picdump: $(SRC) host/picdump.c host/plat_host.c
+	mkdir -p build
+	$(CC) $(CFLAGS) -o build/picdump src/res.c src/gfx.c src/pak.c src/util.c host/picdump.c host/plat_host.c
